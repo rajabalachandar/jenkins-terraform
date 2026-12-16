@@ -15,7 +15,7 @@ data "aws_vpc" "default" {
 # 3) Upload your SSH public key so you can log in to the instance.
 resource "aws_key_pair" "jenkins" {
   key_name   = "jenkins-key"
-  public_key = file(pathexpand(var.public_key_path))
+  public_key = var.public_key
 }
 
 # 4) Security group = the instance's firewall.

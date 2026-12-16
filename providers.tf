@@ -2,13 +2,23 @@
 # Tells Terraform which plugins (providers) it needs and how to talk to AWS.
 
 terraform {
-  required_version = ">= 1.5.0"
+  required_version = ">= 1.10.0"
 
   required_providers {
     aws = {
       source  = "hashicorp/aws"
       version = "~> 6.0"
     }
+  }
+
+  # State lives in S3 so your laptop and GitHub Actions share it.
+  # The bucket name is passed at init time (it contains your account ID):
+  #   terraform init -backend-config="bucket=jenkins-tfstate-<ACCOUNT_ID>"
+  backend "s3" {
+    key          = "jenkins/terraform.tfstate"
+    region       = "us-east-1"
+    encrypt      = true
+    use_lockfile = true # S3-native locking: stops two runs changing things at once
   }
 }
 

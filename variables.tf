@@ -18,10 +18,9 @@ variable "my_ip_cidr" {
   type        = string
 }
 
-variable "public_key_path" {
-  description = "Path to the SSH public key you will log in with"
+variable "public_key" {
+  description = "Contents of your SSH public key (the one line in ~/.ssh/id_ed25519.pub). Passed as text so it works on GitHub's runners too."
   type        = string
-  default     = "~/.ssh/id_ed25519.pub"
 }
 
 variable "root_volume_gb" {
