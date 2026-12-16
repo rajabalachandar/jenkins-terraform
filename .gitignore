@@ -1,0 +1,30 @@
+# Terraform working directory (downloaded providers/modules) — re-created by `terraform init`
+.terraform/
+
+# State files: contain resource IDs, IPs and sometimes secrets. NEVER commit these.
+*.tfstate
+*.tfstate.*
+*.tfplan
+crash.log
+crash.*.log
+
+# Your personal variable values (your IP, etc.). The .example file IS committed.
+*.tfvars
+*.tfvars.json
+!*.tfvars.example
+
+# Local overrides
+override.tf
+override.tf.json
+*_override.tf
+*_override.tf.json
+.terraformrc
+terraform.rc
+
+# Keys — never commit private keys
+*.pem
+*.key
+id_*
+
+# NOTE: .terraform.lock.hcl is intentionally NOT ignored — commit it so everyone
+# uses the same provider versions.
